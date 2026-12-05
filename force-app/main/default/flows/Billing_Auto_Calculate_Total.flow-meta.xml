@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <assignments>
+        <name>Set_Total_Amount</name>
+        <label>Set Total Amount</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Total_Amount__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>CalculateTotalAmount</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Before-save record-triggered flow on Billing__c to calculate Total_Amount__c as Consultation_Fee__c + Medicine_Charges__c + Other_Charges__c, treating blank values as zero.</description>
+    <formulas>
+        <name>CalculateTotalAmount</name>
+        <dataType>Currency</dataType>
+        <expression>BLANKVALUE({!$Record.Consultation_Fee__c}, 0) + BLANKVALUE({!$Record.Medicine_Charges__c}, 0) + BLANKVALUE({!$Record.Other_Charges__c}, 0)</expression>
+        <scale>2</scale>
+    </formulas>
+    <interviewLabel>Billing Auto Calculate Total {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Billing Auto Calculate Total</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_Total_Amount</targetReference>
+        </connector>
+        <object>Billing__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Draft</status>
+</Flow>
